@@ -61,6 +61,27 @@ def mostrar_mediana(vetor):
     print("Mediana dos elementos do vetor:", calcular_mediana(vetor))
 
 
+def maximo_e_posicoes(vetor):
+    """3 - Devolve o valor máximo e a lista de posições (a começar em 1) onde ocorre."""
+    maximo = vetor[0]
+    for valor in vetor:
+        if valor > maximo:
+            maximo = valor
+
+    posicoes = []
+    for i in range(len(vetor)):
+        if vetor[i] == maximo:
+            posicoes.append(i + 1)
+    return maximo, posicoes
+
+
+def mostrar_maximo(vetor):
+    """Mostra o resultado da opção 3 no ecrã."""
+    maximo, posicoes = maximo_e_posicoes(vetor)
+    print("Valor máximo do vetor:", maximo)
+    print("Aparece na(s) posição(ões):", posicoes)
+
+
 def mostrar_menu():
     print()
     print("1 - Subtração da segunda metade à primeira metade")
@@ -90,6 +111,8 @@ def main():
             mostrar_subtracao(vetor)
         elif opcao == 2:
             mostrar_mediana(vetor)
+        elif opcao == 3:
+            mostrar_maximo(vetor)
         else:
             print("Calma, uma coisa de cada vez :).")
 
