@@ -82,6 +82,67 @@ def mostrar_maximo(vetor):
     print("Aparece na(s) posição(ões):", posicoes)
 
 
+def rodar_direita(vetor, r):
+    """4 - Devolve uma cópia do vetor rodada r posições para a direita.
+    r pode ser maior do que N ou negativo (negativo = rodar para a esquerda)."""
+    n = len(vetor)
+    r_efetivo = r % n
+    # os últimos r_efetivo elementos passam para o início
+    return vetor[n - r_efetivo:] + vetor[:n - r_efetivo]
+
+
+def mostrar_rotacao(vetor):
+    """Pede r ao utilizador e mostra o resultado da opção 4."""
+    r = ler_inteiro("Quantas posições quer rodar para a direita (r)? ", -1000000, 1000000)
+    print("Vetor original:", vetor)
+    print(f"Vetor rodado {r} posições para a direita:", rodar_direita(vetor, r))
+
+
+def valores_multiplos(vetor, p):
+    """5 - Devolve as posições múltiplas de p (a começar em 1) e os valores nessas posições."""
+    posicoes = []
+    valores = []
+    for posicao in range(p, len(vetor) + 1, p):
+        posicoes.append(posicao)
+        valores.append(vetor[posicao - 1])
+    return posicoes, valores
+
+
+def mostrar_multiplos(vetor):
+    """Pede p ao utilizador e mostra o resultado da opção 5."""
+    p = ler_inteiro("Valor de p (inteiro positivo): ", 1, 1000000)
+    posicoes, valores = valores_multiplos(vetor, p)
+    if len(posicoes) == 0:
+        print(f"Não existem posições múltiplas de {p} (o vetor só tem {len(vetor)} posições).")
+    else:
+        print(f"Posições múltiplas de {p}:", posicoes)
+        print("Valores nessas posições:", valores)
+
+
+def construir_matriz(vetor1, vetor2):
+    """6 - Matriz em que o elemento da linha i e coluna j é vetor1[i] * vetor2[j]."""
+    matriz = []
+    for a in vetor1:
+        linha = []
+        for b in vetor2:
+            linha.append(a * b)
+        matriz.append(linha)
+    return matriz
+
+
+def mostrar_matriz(vetor):
+    """Lê um segundo vetor e mostra a matriz da opção 6."""
+    print("\nSegundo vetor:")
+    segundo = ler_vetor(len(vetor))
+    matriz = construir_matriz(vetor, segundo)
+    print(f"\nMatriz {len(vetor)}x{len(vetor)} (linha i, coluna j = vetor[i] x segundo[j]):")
+    for linha in matriz:
+        texto = ""
+        for valor in linha:
+            texto += f"{valor:5}"
+        print(texto)
+
+
 def mostrar_menu():
     print()
     print("1 - Subtração da segunda metade à primeira metade")
@@ -113,8 +174,14 @@ def main():
             mostrar_mediana(vetor)
         elif opcao == 3:
             mostrar_maximo(vetor)
+        elif opcao == 4:
+            mostrar_rotacao(vetor)
+        elif opcao == 5:
+            mostrar_multiplos(vetor)
+        elif opcao == 6:
+            mostrar_matriz(vetor)
         else:
-            print("Calma, uma coisa de cada vez :).")
+            print("Opção inválida. Escolha 0 a 6, ou 9 para ver o menu.")
 
 
 main()
